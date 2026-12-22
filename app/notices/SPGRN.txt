@@ -1,0 +1,12 @@
+SPGRN2012 by Rongjiang Wang, GFZ Potsdam. The macOS helper is built from
+fortran_src_codes/spgrn2012_src, PyGRNwang 2.1.5, source distribution SHA-256
+38834168f12d3c5c063dee2f5f5ad09031fcfa9980bd91dbbc81cb436daffae1
+https://pypi.org/project/pygrnwang/2.1.5/
+See PyGRNwang-MIT.txt, GCC-Runtime-exception.txt and GCC-COPYING-LIB.txt.
+Compiler GCC 16.2.0, https://gcc.gnu.org/releases.html
+Application helper spgrn-ids is built from a temporary source copy. Its yr, yt, yp
+working spectra use double complex. A guard avoids log(0) at zero distance.
+The time-domain records remain REAL*4. The separately
+distributed precomputed library uses the indexed variant described in the guide.
+The sample data compare Mac output and output from the authors' IDS package.
+No Windows solver or MATLAB is bundled.

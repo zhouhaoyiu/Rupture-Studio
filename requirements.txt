@@ -1,0 +1,5 @@
+PySide6-Essentials==6.9.3
+numpy==2.2.6
+matplotlib==3.10.8
+netCDF4==1.7.3
+scipy==1.15.3

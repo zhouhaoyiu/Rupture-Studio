@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>CGFD3D Desk ｜ 中文使用指南与输入输出</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#eff4f7;color:#18344a;line-height:1.85;font-family:"Times New Roman","SimSun";font-size:17px}header{background:#102f45;color:#f8fcff}main,header>div{max-width:1040px;margin:auto;padding:28px 42px}header div small{color:#9edfd9;letter-spacing:2.5px}h1{font-size:34px;margin:.35em 0 .1em}header p{color:#d9eaf3;margin:.25em 0}nav{display:flex;flex-wrap:wrap;gap:1.4em;margin-top:18px}a{color:#006f6d;text-underline-offset:4px}nav a{color:#a9eee5;font-size:16px}h2{font-size:25px;margin:0 0 .6em}h3{margin:1.2em 0 .45em;color:#0b6768}p{margin:.5em 0 1em}section{border:1px solid #d8e3e9;border-radius:14px;background:white;padding:26px 32px;margin-bottom:22px}img{display:block;max-width:100%;height:auto;border:1px solid #dfebef;border-radius:9px}figure{margin:20px 0}figcaption{font-size:15px;color:#456478;margin:8px 0}table{width:100%;border-collapse:collapse;font-size:16px}th,td{text-align:left;vertical-align:top;padding:10px 12px;border-bottom:1px solid #dae6e9;overflow-wrap:anywhere}th{background:#eaf4f4}td:first-child{width:31%;color:#105762}b,strong{color:#075e60}code,pre{font-family:"Times New Roman","SimSun";font-size:1em;overflow-wrap:anywhere}code{background:#eef5f8;padding:2px 4px;border-radius:3px}pre{white-space:pre-wrap;background:#15364a;color:#f4fbff;padding:14px 21px;border-radius:8px;line-height:1.55}aside{border-left:4px solid #159088;background:#edf8f7;padding:13px 18px;margin-top:18px}li{margin:.42em 0}summary{color:#056365;font-weight:bold;cursor:pointer}details{margin:15px 0}footer{font-size:15px;padding:4px 8px 40px} @media(max-width:700px){main,header>div{padding:16px}section{padding:18px}table{font-size:14px}td,th{padding:7px}h1{font-size:26px}}@media print{section{border:none;padding:0}nav{display:none}body{background:white}figure,tr,pre{break-inside:avoid}h2,h3{break-after:avoid}}
+</style></head><body>
+<header><div><small>CGFD3D DESK　 /　 2.0</small><h1>从建立模型到看懂地震波</h1>
+<p>用一座合成山丘、一个震源和四个台站，走一遍三维地震波正演。</p>
+<nav><a href="#first">先看示例</a><a href="#install">运行环境</a><a href="#in">输入文件</a><a href="#out">输出文件</a><a href="#native">已有算例</a><a href="#verify">验证范围</a></nav></div></header>
+<main>
+<section id="first"><h2>01　第一次使用</h2>
+<p>假设山下有一个震源，山上布了几台地震仪。<strong>输入</strong>告诉程序山的形状、地下材料、震源如何作用、台站放在哪里。<strong>输出</strong>告诉你波传到各个台站时，地面怎样运动，以及同一时刻整片地表哪里在振动。</p>
+<ol><li>打开<strong>结果分析</strong>，点击<strong>山丘示例</strong>或<strong>断层示例</strong>。即使未安装求解器，也能切换 r1 至 r4 查看三分量波形，或播放地表速度快照。</li>
+<li>点击<strong>模型与网格</strong>。按住左键向任意方向拖动可旋转，按住右键或 Shift 加左键拖动可平移，滚轮缩放。双击复位，也可点正面、侧面、俯看和展开。切换到<strong>震源与台站</strong>，选择添加台站或移动震源，在俯视图的虚线内点击。三维视图为示意，深度压缩，地形起伏放大。星号表示震源的平面投影。</li>
+<li>在<strong>计算设置</strong>里检测运行环境。点击<strong>开始计算</strong>，在<strong>运行监控</strong>里看日志。结束后点击<strong>查看本次结果</strong>。每次运行都生成独立目录，修改表单不会改变正在计算的任务。</li>
+<li><strong>保存</strong>用于下次继续编辑。<strong>导出计算文件</strong>会生成求解器能直接读取的整套输入。导出不启动模拟。</li></ol>
+<figure><img src="help/finalhome.png" alt="桌面程序的网格设置、地形、震源与台站"><figcaption>模型有 80 × 80 × 60 个网格点，标称间距为 100 m。X 方向的 80 个点之间有 79 个间隔，所以长度为 7.9 km。</figcaption></figure>
+</section>
+<section id="install"><h2>02　准备计算环境</h2>
+<h3>本机 Mac</h3>
+<p>先在交付目录打开 CGFD3D Desk 2.app。程序会寻找本次在本机独立编译的 <code>cgfd3d_surface_v1</code>，并记住路径。点击“计算设置”可查看或切换程序。本机使用 Apple 芯片、Open MPI 和 NetCDF。若将界面移至另一台 Mac，请另行编译或选择当地的 CGFD3D 程序。</p>
+<h3>Windows 10 / 11 x64</h3>
+<p>完整解压后双击 <code>CGFD3D.exe</code>，不要单独移动这个文件。桌面包已带 Python 和 Qt。模型编辑、预览及查看示例都在 Windows 中进行。启动求解时使用 WSL2 中的 Linux 程序。</p>
+<ol><li>按<a href="https://learn.microsoft.com/zh-cn/windows/wsl/install">微软 WSL 安装说明</a>准备 Ubuntu。如果已有可用的 WSL2 发行版，可以直接使用。</li>
+<li>在 Ubuntu 终端安装编译工具与依赖。</li></ol>
+<pre>sudo apt update
+sudo apt install build-essential python3 openmpi-bin libopenmpi-dev libnetcdf-dev</pre>
+<p>已有 Linux 可执行程序时，在计算设置中填写路径，例如 <code>/home/user/CGFD3D/main_curv_col_el_3d</code>。使用本地源码时，双击 <code>配置求解器.cmd</code>，选择包含 Makefile、forward、lib 和 media 的源码根目录。助手在默认 WSL 发行版内独立编译到 <code>~/CGFD3D-Desk/bin/cgfd3d_surface_v1</code>。它会核对镜像公式，遇到不匹配的源码或同名程序将退出，不改原文件。该功能需要已有可用的 CGFD3D 源码。</p>
+<p>在界面中选择本地磁盘作为运行目录。发行版留空表示使用默认值。检测通过后，先运行小算例。Windows 包已检查 x64 程序和动态库依赖，尚未在 Windows 真机验证 WSL 启动及求解。</p>
+<aside>中英文界面与图表使用宋体（SimSun）和 Times New Roman。系统缺少字体时，请先安装相应字体。Windows 可通过可选功能添加简体中文补充字体。桌面包不附带这两种字体或上游求解器源码。</aside>
+</section>
+<section id="in"><h2>03　输入文件分别做什么</h2>
+<table><thead><tr><th>文件或参数</th><th>作用</th></tr></thead><tbody>
+<tr><td>case.json</td><td>求解器的主参数文件。设置三轴网格点数、MPI 划分、时间步长、边界、介质、输入路径及需要保存的结果。文件名可变，由启动命令指定。</td></tr>
+<tr><td>source.src<br>in_source_file</td><td>事件名、震源数、空间位置、时间函数和分量。基础表单使用雷克子波。高级建模可选解析子波、逐点时程、力、矩张量或两者组合。高级模式可以引用已有震源文件。</td></tr>
+<tr><td>stations.txt 或 *.station<br>in_station_file</td><td>第一条有效记录是台站数，后续每行给出站名、两个坐标标志和三个坐标。求解器通过 JSON 路径寻找文件。</td></tr>
+<tr><td>terrain.gdlay<br>grid_generation_method</td><td>曲线网格所用的界面层文件。平坦模型使用 cartesian。高斯山丘或高程矩阵使用 layer_interp。物理网格之外另补三层边缘点。</td></tr>
+<tr><td>medium<br>medium.md3lay</td><td>控制地下材料。表单默认用内置均匀模型，Vp 为 3000 m/s、Vs 为 2000 m/s、密度为 1500 kg/m³。改动后写出均匀的层状介质文件。原生配置还可引用已有网格、层状或二进制介质文件。</td></tr>
+<tr><td>receiver_line、slice、snapshot</td><td>按需记录成排的接收点、固定剖面和指定范围的波场快照。网格范围、抽样间隔、起始时间步和保存分量都会影响文件数量与大小。</td></tr>
+<tr><td>*.cgfd</td><td>桌面表单工程，保存模型参数、地形和台站。要将它交给求解器，请在界面中导出计算文件。</td></tr>
+</tbody></table>
+<h3>读懂一个台站</h3>
+<pre>r1  0  1  45  43  0</pre>
+<p>r1 为站名。第一个 0 表示按计算网格定位，1 表示第三个坐标从当地地表往下数。X、Y 索引分别为 45、43，最后的 0 表示在地表。索引从 0 开始。在本例网格中，水平坐标为 4500 m、4300 m。台站不直接使用经纬度。</p>
+<h3>读懂示例震源</h3>
+<pre>desk
+1
+0 1
+1 0
+0 1
+35 35 12
+0.0 ricker 2.0 0.5
+0 0 10000000000</pre>
+<p>事件名为 desk。一个集中力源使用 1 s 的解析时间函数，位于网格 (35, 35)，深度为地表以下 12 个网格间隔。子波主频 2 Hz，峰值延迟 0.5 s，竖直力幅值 10¹⁰ N。曲线网格的实际深度需从坐标文件计算。选择矩张量源后，输入顺序为 Mxx、Myy、Mzz、Myz、Mxz、Mxy。</p>
+<details><summary>怎样导入自己的地形和台站</summary>
+<p>高程 CSV 为无表头的矩阵，单位为米。第一行对应 Y = 0，第一列对应 X = 0。列序号沿 X 递增，行序号沿 Y 递增，数值以逗号分隔。先将地形投影、重采样为水平等间距网格，再按实际间距填写标称间距。边缘补点使用最近边界高程。程序不会识别经纬度、投影或无效高程的特殊数值。</p>
+<p>在“震源与台站”的“台站列表”导入 CSV。可先导出模板，列为 name、x、y、depth，三个坐标均为整数网格索引。若已有 CGFD3D 物理坐标台站文件，可在高级建模的台站与测线页指定。</p></details>
+</section>
+<section id="out"><h2>04　输出文件怎样看</h2>
+<h3>看某一个台站随时间怎样运动</h3>
+<p>在“结果分析”选择 r1。<code>desk.r1.Vz.sac</code> 依次表示事件、台站、分量与格式。Vx、Vy、Vz 是沿模型坐标轴的质点速度。它们与介质中的 P 波、S 波传播速度是两个概念。界面用 mm/s 显示，导出的三分量 CSV 沿用 m/s。每条曲线按自身幅值定标，比较大小请读纵轴或峰值。</p>
+<figure><img src="help/trace.png" alt="内置合成台站 r1 的三分量速度波形"><figcaption>示例 r1 的竖直速度绝对峰值约为 0.838 mm/s。这个量代表合成台站记录的一个分量。</figcaption></figure>
+<h3>看同一时刻波传到哪里</h3>
+<p>选择“波场快照”或“波场切片”，切换 Vx、Vy、Vz，播放或拖动时间条。红蓝表示该分量正负方向，颜色浅表示接近零。默认逐帧定标。可先停在振幅较强的一帧，勾选“锁定当前色标”后再回放。此后超出色标范围的颜色会饱和，原始值仍可从下方读取。</p>
+<figure><img src="help/snap.png" alt="波场快照及播放时间条"><figcaption>示例展示四个 MPI 分块拼合后的地表 Vz。横纵轴为采样点索引，水平采样间距为两个网格间隔。</figcaption></figure>
+<figure><img src="help/case2.png" alt="竖直剖面"><figcaption>双子断层示例中固定 X 索引为 35 的地下切片。</figcaption></figure>
+<figure><img src="help/g3.png" alt="峰值地震动"><figcaption>峰值页可切换 PGA、PGV、PGD。无后缀为三分量合成峰值，h 为水平合成，x、y、z 为各方向。仅自由顶面输出。</figcaption></figure>
+<figure><img src="help/mesh3.png" alt="真实网格节点"><figcaption>网格坐标页切换到“三维网格”，可拖动旋转、平移和缩放。绿色面按选定索引移动。图按实际坐标抽线绘制。</figcaption></figure>
+<figure><img src="help/case5.png" alt="介质参数"><figcaption>断层示例的密度剖面。Vp、Vs 由各向同性介质的拉梅常数与密度换算。网格度量另有专页。</figcaption></figure>
+<p>选择运行目录可按配置拼合全域。若缺少文件，当前页会显示原因。原始文件入口用于逐块核查，也可以打开只有 SAC 或 NetCDF 的目录。跨机器复制时请保留主参数文件及所有分块。CSV 输出当前绘制的数组，二维矩阵第一行对应纵轴索引 0，网格线图输出节点物理坐标。</p>
+<table><thead><tr><th>运行目录中的文件</th><th>用途</th></tr></thead><tbody>
+<tr><td>output/*.sac</td><td>每个文件记录一个分量的时间序列。V 表示速度，T 表示应力，E 表示应变。台站和测线的分量集合可能不同。</td></tr>
+<tr><td>coord_*.nc、metric_*.nc</td><td>坐标、网格几何变换和雅可比等信息。可检查地形、深度和网格。</td></tr>
+<tr><td>media_*.nc</td><td>离散后的介质参数。各向同性弹性算例中包括密度与拉梅参数。</td></tr>
+<tr><td>surface_*.nc、snap_*.nc、slice*.nc</td><td>快照与切片。快照前缀由 JSON 的 name 决定。文件后缀 px0_py1 代表计算分块，单个文件一般只含全域的一部分。</td></tr>
+<tr><td>PG_V_A_D_*.nc</td><td>自由表面峰值图。PGV、PGA、PGD 分别对应速度、加速度和位移峰值，另有水平与各轴分量。以实际文件中的变量为准。</td></tr>
+<tr><td>run.log、run.json</td><td>求解器日志及桌面程序的运行记录。包含程序路径与摘要值、MPI 进程数、退出状态和所做检查。高级运行中的 original.json 记录路径转换前的配置，内嵌文件使用 @desk 标识，case.json 记录实际运行路径。</td></tr>
+</tbody></table>
+<aside>默认示例的 SAC 文件头时间从 0 s 开始，首帧 NetCDF 时间为 0.008 s。两者差一个时间步。界面沿用各文件自身时间，不对齐或重写。比较时请检查记录时刻和更新顺序。</aside></section>
+<section id="native"><h2>05　不用修改 JSON 的高级建模</h2>
+<p>左侧进入<strong>高级建模</strong>，点<strong>断层示例</strong>。试着把第二个子断层的延迟从 0.08 s 改为 0.12 s，核对输入后点“运行高级算例”。计算结束后点“查看本次结果”。所有表格均可双击整行编辑，也可先导出 CSV 模板，填写后再导入。</p>
+<figure><img src="help/demo6.png" alt="双子断层编辑页"><figcaption>这是合成示例。两块断层先后滑动，每行给出中心、几何与滑动参数。</figcaption></figure>
+<h3>工程如何保存和交换</h3>
+<p>基础页使用 .cgfd。高级页使用 .cgfdx，可从基础模型独立复制，也能从原生主参数文件读取。两份模型互不联动。查看右上方运行按钮可确认当前模型。高级工程保存表格和内嵌地形，外部数据文件保留引用。换机器时优先使用“导出计算文件”，把整个目录一起移动。要恢复所有可编辑子断层行，请同时保留 .cgfdx 工程。</p>
+<p>“打开算例”可读取已有 case.json 或上游脚本展开后的 example.json。程序不执行 Shell 脚本。相对路径从原计算的启动目录解释，示例中的 ./run_surf_force/example.src 以 run_surf_force 的上一级为基准。已有常规震源和台站可以点“文件转为可编辑表格”。外部 NetCDF、三维模型和二进制文件直接选择，不需要转成界面格式。</p>
+<p>核对输入后，导出或运行都会生成独立目录与 case.json。高级页将数据复制到 inputs，结果统一收在 output 下，临时文件位于 scratch。可在“输出与检查”填写其下的子目录。参数使用上游实际拼写，包括 inteval 和 check_nan_every_nummber_of_steps。导入只转换活动的配置，重新导出不保证保留注释、禁用选项与原文字排版。请保留原工程。</p>
+<h3>十个设置页</h3>
+<table><thead><tr><th>入口</th><th>填写内容和约定</th></tr></thead><tbody>
+<tr><td>计算设置</td><td>网格点数、X/Y 进程数、起点时刻、步长与步数或时长。自动估计步长需打开稳定性检查。一般各向异性须手动指定步长，并自行检查稳定性。</td></tr>
+<tr><td>网格与度量</td><td>直角坐标原点和间距，或分层插值 gdlay 的细化倍率、起点与垂向偏移，或 coord 分块。度量可计算或导入 metric 分块。向量用空格分隔，距离单位 m。分块必须与这次网格、MPI 和边界一致。</td></tr>
+<tr><td>复杂介质</td><td>内置测试模型、逐层建模、三维层模型、三维格点、NetCDF 分块、单精度二进制体。分层表支持各向同性、VTI 三种参数化、TTI 两种参数化及 21 个刚度。TTI 用一般各向异性推进。选取局部值、算术或调和平均，或在支持时用 TTI 等效。</td></tr>
+<tr><td>衰减参数</td><td>Graves 的 Qs 参考频率，或广义 Maxwell 的数量、最低和最高频率、参考频率。设定黏弹性会选中 GMB。外部层或格点模型还需两个 one_component 文件表示 Qp、Qs。GMB 介质导出缺少再导入需要的内部系数，建议从原始参数重建。</td></tr>
+<tr><td>边界条件</td><td>各面可分别关闭吸收、使用指数吸收或 CFS-PML。指定厚度和参考速度，CFS-PML 还需 α、β 上限。仅顶部可设自由表面 timg。关闭吸收后边界会影响波场。</td></tr>
+<tr><td>常规震源</td><td>多个解析源、逐点时程或外部 .src。力源顺序 Fx、Fy、Fz。矩张量依次为 xx、yy、zz、yz、xz、xy。角度表示为走向、倾角、滑动角、μ、D、A。严格地表力目前支持雷克、高斯、钟形子波。逐点时程按源顺序分组。</td></tr>
+<tr><td>有限断层</td><td>导入现有分布式源或按表格生成。若只希望断层激发，点“仅用有限断层”，程序生成零力占位 .src。保留普通源则二者叠加。分布式源用单点注入。</td></tr>
+<tr><td>台站与测线</td><td>台站单独选择坐标类型、垂向含义。测线给出起点、步距和点数。测线文件名带 no0、no1 等点号。</td></tr>
+<tr><td>切片与快照</td><td>切片填写各方向固定索引，每步输出。快照设置起点、点数、步距、开始步和时间间隔，并选择速度、应力、应变。Z 索引从底部 0 向上。点数填 -1 将换算成实际数量。</td></tr>
+<tr><td>输出与检查</td><td>导出网格、度量、介质，指定输出子目录。逐步完整波场 w3d 会写出每步所有分块，可能占用大量空间。</td></tr>
+</tbody></table>
+<figure><img src="help/demo2.png" alt="逐层编辑介质"><figcaption>层顶高程由高到低。表格对应水平层，横向用 5 × 5 个点覆盖计算域及外延点。可直接选择含复杂起伏界面的三维层模型。参数单值为常量，三元组为基值、梯度与幂次。</figcaption></figure>
+<figure><img src="help/demo4.png" alt="六面边界"><figcaption>预设一次设置五面吸收和顶部自由表面，各面仍可修改。</figcaption></figure>
+<h3>断层文件里面有什么</h3>
+<p>分布式源有 number 个子源和 time 个时间点。全局属性 location_is_axis、z_is_depth 分别指定物理坐标与向下深度。x、y、z 是一维位置，time 是从计算起始时刻开始的等间隔单精度秒数。三分量力或六分量矩率的维度必须为 (number, time)。矩率变量顺序为 Mxx_rate、Myy_rate、Mzz_rate、Myz_rate、Mxz_rate、Mxy_rate。</p>
+<p>表格生成器是本界面的建模选项。每个子源的标量矩为 μ × 滑动量 × 面积，时间函数采用按采样间隔归一化的升余弦脉冲，角度到矩张量的方向约定与 src_t.c 一致。它不推断真实破裂。已有反演时程可直接使用原生 NetCDF。计算时窗需覆盖破裂和传播时间。</p>
+<aside>上游限制会在核对时提示。声学时间推进、各向异性的二进制输入、各向异性分布式注入及分布式平滑未接通。各向异性不使用各向同性应变换算。震源导出开关和 NaN 日志间隔可以记录，但相应的实际调用在该版源码中已注释。间断网格参数只读入。不要将这些标志当成已生成物理结果。</aside>
+</section>
+<section id="verify"><h2>06　这版验证了什么</h2>
+<p>以 <a href="https://github.com/zw-sustech/CGFD3D/tree/24504298d807f7434f2fde9f0af667ff3cf508c8">CGFD3D 2450429</a> 为基准，核对了官方示例、参数读取、主程序、文件输出和自由表面计算这五个文件与仓库 master 的内容。桌面端是独立开发的中文界面。使用上游程序请遵循项目说明与已有授权。</p>
+<p>原版镜像公式在顶面前向差分中可能读取临时数组的负下标。本机独立修正版遇到超出缓存的镜像点时，改从相应的地下网格点求取牵引力。原版文件未改写。可在计算设置中选择自己的求解器。修正版会改变部分计算值，报告结果时请记录使用版本。</p>
+<ul><li>2.0 在本机用两个合成子断层、分层介质、测线、切片和三维快照完成四进程计算，生成 105 个 SAC 和 22 个 NetCDF。零滑动对照的竖直速度为零。另测试了 VTI、TTI、一般各向异性、GMB、Graves、二进制、格点、分块复用及 CFS-PML 等输入分支。</li><li>Mac 上使用独立修正版跑通官方 300 × 300 × 60 示例，保留 15 s 时间窗及原配置的两条测线、六个切片位置和三组快照，生成 375 个 SAC、40 个 NetCDF。验证涵盖文件读取与输出结构。示例采用人为指定的大力源，不代表真实地震。</li>
+<li>内置山丘示例用 4 个进程生成，4 个台站、每分量 251 点、26 个地表时刻。用上游 Python 脚本重读 3 个速度分量共 78 帧，时间与数组一致。</li>
+<li>三组单进程与四进程对照中，台站速度分量最大相对 L2 差异为 2.91 × 10⁻⁶，地表速度快照最大为 4.04 × 10⁻⁵。未完成独立物理解基准验证，未穷举全部介质、边界和有限断层组合。</li></ul>
+<p>计算完成后，表单模式检查台站速度记录和地表首末帧。高级模式核查 SAC 样点及 NetCDF 文件头和时间轴。网格收敛、震源合理性、绝对时间与物理精度需针对自己的研究问题另行验证。</p>
+</section>
+<footer>对照资料　<a href="https://github.com/zw-sustech/CGFD3D/blob/master/example/cgfd3d.example.sh">算例脚本</a>　<a href="https://github.com/zw-sustech/CGFD3D/blob/master/forward/par_t.c">主参数解析</a>　<a href="https://github.com/zw-sustech/CGFD3D/blob/master/forward/src_t.c">震源读取</a>　<a href="https://github.com/zw-sustech/CGFD3D/blob/master/forward/io_funcs.c">输出实现</a>　<a href="https://github.com/zw-sustech/CGFD3D/tree/master/pyfiles/v3">原生绘图工具</a></footer>
+</main></body></html>

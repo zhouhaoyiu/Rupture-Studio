@@ -1,0 +1,13 @@
+{
+  "patch": "CGFD3D Desk surface mirror v1",
+  "source_file_sha256": "fd8edd15da90ca66093931606415f559af05b6a967ec5849915dfa4d486fd4bf",
+  "modified_file_sha256": "4e32f9f7c60aae3dae63a595d9fafe6f2feeac91d338ca81f30e5f95a142dfeb",
+  "binary_sha256": "88b89895faabc003550d6c2ec41847524a99e7862509c64f052b1d4ac28499e8",
+  "command": [
+    "make",
+    "-j4",
+    "NETCDFROOT=/opt/homebrew/Cellar/netcdf/4.10.1_1",
+    "CPPFLAGS=-pipe -O3 -std=c++11 -I/opt/homebrew/Cellar/netcdf/4.10.1_1/include -I./lib -I./forward -I./media",
+    "LDFLAGS=-L/opt/homebrew/Cellar/netcdf/4.10.1_1/lib -lnetcdf -lm"
+  ]
+}

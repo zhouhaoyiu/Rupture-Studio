@@ -1,0 +1,5 @@
+CGFD3D Desk uses dynamic, unmodified Qt / PySide6 Essentials and Shiboken 6.9.3 libraries under LGPL v3. These modules remain separate from the application. You may replace them with compatible versions and debug modifications. The corresponding source code is available from Qt.
+https://download.qt.io/archive/qt/6.9/6.9.3/single/
+https://code.qt.io/cgit/pyside/pyside-setup.git/tree/?h=v6.9.3
+See LGPL-3.0-only.txt and GPL-3.0-only.txt in this directory.
+Other dependencies retain their respective notices. No font files for Times New Roman or SimSun are distributed. The CGFD3D solver and its source code are not part of the portable GUI packages.
