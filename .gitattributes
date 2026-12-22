@@ -1,0 +1,9 @@
+*.py text eol=lf
+*.md text eol=lf
+*.m text eol=lf
+*.nc binary
+*.mat binary
+*.npy binary
+*.sac binary
+*.png binary
+grn_d* binary
