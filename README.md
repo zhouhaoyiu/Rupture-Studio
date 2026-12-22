@@ -72,10 +72,13 @@
 
 ```sh
 python -m pip install -r requirements.txt
+python prepare_examples.py "/path/to/Rupture-Studio-macOS-arm64.zip"
 python app/launcher.py
 ```
 
 源码方式可查看结果并设置原程序。Mac 版内置的 SPGRN2012 建库工具随应用包提供，使用该工具需要 Apple 芯片和 macOS 26 或更新版本。也可以直接读取预计算库。
+
+源码仓库不重复存放较大的合成波场文件和 43 km 单层对照记录。第二条命令从同版本的桌面 ZIP 导入这些示例，Mac 和 Windows 包任选一个。请将示例路径换成实际下载位置。直接使用桌面版时可以跳过这一步。
 
 </details>
 

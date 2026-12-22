@@ -17,3 +17,6 @@ runs/
 run_*/
 CGFD3D_*/
 *.rupture
+app/demo/output/
+app/demo/finite/output/
+app/samples/check43/*/green_func/grn_d43
